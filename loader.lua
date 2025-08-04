@@ -1,5 +1,22 @@
 local TweenService = game:GetService("TweenService")
-local password = "talleres1" 
+-- Sistema de contraseña con fecha de cambio automático
+local currentTime = os.time()
+local switchTime = os.time({
+    year = 2025,
+    month = 8,
+    day = 6,
+    hour = 13,
+    min = 0,
+    sec = 0
+})
+
+local password
+if currentTime < switchTime then
+    password = "key123456"
+else
+    password = "key1324"
+end
+
 
 -- GUI
 local gui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
